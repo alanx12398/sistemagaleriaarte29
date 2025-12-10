@@ -1,0 +1,17 @@
+{% extends 'galeria/base.html' %}
+
+{% block title %}Confirmar Eliminación de Exposición{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1 class="form-title">¿Estás seguro de que deseas eliminar la exposición "{{ exposicion.nombre }}"?</h1>
+    <div class="confirmation-box">
+        <p>Esta acción no se puede deshacer. Todos los datos asociados a esta exposición se perderán permanentemente.</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a href="{% url 'exposicion_detail' exposicion.pk %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

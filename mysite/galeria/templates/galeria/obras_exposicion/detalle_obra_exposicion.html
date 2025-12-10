@@ -1,0 +1,37 @@
+{% extends 'galeria/base.html' %}
+
+{% block title %}Detalles de Obra en Exposición - Galería de Arte{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header">
+            <h1 class="card-title mb-0">{{ obra_exposicion.id_obra.titulo }} en {{ obra_exposicion.id_exposicion.nombre_exposicion }}</h1>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Obra de Arte</dt>
+                <dd class="col-sm-9">{{ obra_exposicion.id_obra.titulo }}</dd>
+
+                <dt class="col-sm-3">Exposición</dt>
+                <dd class="col-sm-9">{{ obra_exposicion.id_exposicion.nombre_exposicion }}</dd>
+
+                <dt class="col-sm-3">Fechas de Exhibición</dt>
+                <dd class="col-sm-9">Del {{ obra_exposicion.fecha_montaje|date:"d/m/Y H:i" }} al {{ obra_exposicion.fecha_desmontaje|date:"d/m/Y H:i" }}</dd>
+
+                <dt class="col-sm-3">Posición en Sala</dt>
+                <dd class="col-sm-9">{{ obra_exposicion.posicion_en_sala }}</dd>
+
+                <dt class="col-sm-3">Destacada</dt>
+                <dd class="col-sm-9">{% if obra_exposicion.es_destacada %}Sí{% else %}No{% endif %}</dd>
+
+                <dt class="col-sm-3">Valor Asegurado</dt>
+                <dd class="col-sm-9">${{ obra_exposicion.valor_asegurado_expo|floatformat:2 }}</dd>
+            </dl>
+        </div>
+        <div class="card-footer text-right">
+            <a href="{% url 'obras_exposicion' %}" class="btn btn-secondary">Volver a la lista</a>
+            <a href="{% url 'obra_exposicion_update' obra_exposicion.pk %}" class="btn btn-primary">Editar</a>
+            <a href="{% url 'obra_exposicion_delete' obra_exposicion.pk %}" class="btn btn-danger">Eliminar</a>
+        </div>
+    </div>
+{% endblock %}

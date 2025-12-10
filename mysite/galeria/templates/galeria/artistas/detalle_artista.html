@@ -1,0 +1,23 @@
+{% extends 'galeria/base.html' %}
+
+{% block title %}Detalle del Artista - Galería de Arte{% endblock %}
+
+{% block content %}
+    <h1>{{ artista.nombre }} {{ artista.apellido }}</h1>
+    <p><strong>Nacionalidad:</strong> {{ artista.nacionalidad }}</p>
+    <p><strong>Fecha de Nacimiento:</strong> {{ artista.fecha_nacimiento }}</p>
+    <p><strong>Estilo Principal:</strong> {{ artista.estilo_principal }}</p>
+    {% if artista.sitio_web %}
+        <p><strong>Sitio Web:</strong> <a href="{{ artista.sitio_web }}" target="_blank">{{ artista.sitio_web }}</a></p>
+    {% endif %}
+    {% if artista.fecha_fallecimiento %}
+        <p><strong>Fecha de Fallecimiento:</strong> {{ artista.fecha_fallecimiento }}</p>
+    {% endif %}
+    <p><strong>Biografía:</strong></p>
+    <p>{{ artista.biografia }}</p>
+    <div class="action-links">
+        <a href="{% url 'artistas' %}" class="btn btn-secondary">Volver a la lista</a>
+        <a href="{% url 'artista_update' artista.pk %}" class="btn btn-primary">Editar</a>
+        <a href="{% url 'artista_delete' artista.pk %}" class="btn btn-danger">Eliminar</a>
+    </div>
+{% endblock %}

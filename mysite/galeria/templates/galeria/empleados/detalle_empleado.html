@@ -1,0 +1,40 @@
+{% extends 'galeria/base.html' %}
+
+{% block title %}Detalle del Empleado - Galería de Arte{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header">
+            <h1 class="card-title mb-0">{{ empleado.nombre }} {{ empleado.apellido }}</h1>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Cargo</dt>
+                <dd class="col-sm-9">{{ empleado.cargo }}</dd>
+
+                <dt class="col-sm-3">DNI</dt>
+                <dd class="col-sm-9">{{ empleado.dni }}</dd>
+
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">{{ empleado.email }}</dd>
+
+                <dt class="col-sm-3">Teléfono</dt>
+                <dd class="col-sm-9">{{ empleado.telefono }}</dd>
+
+                <dt class="col-sm-3">Especialidad de Arte</dt>
+                <dd class="col-sm-9">{{ empleado.especialidad_arte|linebreaksbr }}</dd>
+
+                <dt class="col-sm-3">Fecha de Contratación</dt>
+                <dd class="col-sm-9">{{ empleado.fecha_contratacion|date:"d/m/Y" }}</dd>
+
+                <dt class="col-sm-3">Salario Anual</dt>
+                <dd class="col-sm-9">${{ empleado.salario|floatformat:2 }}</dd>
+            </dl>
+        </div>
+        <div class="card-footer text-right">
+            <a href="{% url 'empleados' %}" class="btn btn-secondary">Volver a la lista</a>
+            <a href="{% url 'empleado_update' empleado.pk %}" class="btn btn-warning">Editar</a>
+            <a href="{% url 'empleado_delete' empleado.pk %}" class="btn btn-danger">Eliminar</a>
+        </div>
+    </div>
+{% endblock %}

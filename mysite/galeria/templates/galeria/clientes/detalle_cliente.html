@@ -1,0 +1,37 @@
+{% extends 'galeria/base.html' %}
+
+{% block title %}Detalle del Cliente - Galería de Arte{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header">
+            <h1 class="card-title mb-0">{{ cliente.nombre }} {{ cliente.apellido }}</h1>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">{{ cliente.email }}</dd>
+
+                <dt class="col-sm-3">Teléfono</dt>
+                <dd class="col-sm-9">{{ cliente.telefono }}</dd>
+
+                <dt class="col-sm-3">Dirección</dt>
+                <dd class="col-sm-9">{{ cliente.direccion }}</dd>
+
+                <dt class="col-sm-3">Miembro desde</dt>
+                <dd class="col-sm-9">{{ cliente.fecha_registro|date:"d/m/Y" }}</dd>
+
+                <dt class="col-sm-3">Preferencias de Arte</dt>
+                <dd class="col-sm-9">{{ cliente.preferencias_arte|linebreaksbr }}</dd>
+
+                <dt class="col-sm-3">Presupuesto de Inversión</dt>
+                <dd class="col-sm-9">${{ cliente.presupuesto_inversion|floatformat:2 }}</dd>
+            </dl>
+        </div>
+        <div class="card-footer text-right">
+            <a href="{% url 'clientes' %}" class="btn btn-secondary">Volver a la lista</a>
+            <a href="{% url 'cliente_update' cliente.pk %}" class="btn btn-primary">Editar</a>
+            <a href="{% url 'cliente_delete' cliente.pk %}" class="btn btn-danger">Eliminar</a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'galeria/base.html' %}
+
+{% block title %}Detalle de la Venta - Galería de Arte{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header">
+            <h1 class="card-title mb-0">Detalle de Venta #{{ venta.id_venta }}</h1>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Obra de Arte Vendida</dt>
+                <dd class="col-sm-9">
+                    <a href="{% url 'obra_arte_detail' venta.id_obra.pk %}">{{ venta.id_obra.titulo }}</a>
+                </dd>
+
+                <dt class="col-sm-3">Cliente</dt>
+                <dd class="col-sm-9">
+                    <a href="{% url 'cliente_detail' venta.id_cliente.pk %}">{{ venta.id_cliente.nombre }} {{ venta.id_cliente.apellido }}</a>
+                </dd>
+
+                <dt class="col-sm-3">Vendido por (Empleado)</dt>
+                <dd class="col-sm-9">
+                    <a href="{% url 'empleado_detail' venta.id_empleado_venta.pk %}">{{ venta.id_empleado_venta.nombre }} {{ venta.id_empleado_venta.apellido }}</a>
+                </dd>
+
+                <dt class="col-sm-3">Fecha de la Venta</dt>
+                <dd class="col-sm-9">{{ venta.fecha_venta|date:"d/m/Y H:i" }}</dd>
+
+                <dt class="col-sm-3">Precio Final de Venta</dt>
+                <dd class="col-sm-9">${{ venta.precio_final_venta|floatformat:2 }}</dd>
+
+                <dt class="col-sm-3">Método de Pago</dt>
+                <dd class="col-sm-9">{{ venta.metodo_pago }}</dd>
+
+                <dt class="col-sm-3">Comisión de la Galería</dt>
+                <dd class="col-sm-9">{{ venta.comision_galeria }}%</dd>
+
+                <dt class="col-sm-3">Fecha de Entrega de la Obra</dt>
+                <dd class="col-sm-9">{{ venta.fecha_entrega_obra|date:"d/m/Y" }}</dd>
+            </dl>
+        </div>
+        <div class="card-footer text-right">
+            <a href="{% url 'ventas' %}" class="btn btn-secondary">Volver a la lista</a>
+            <a href="{% url 'venta_update' venta.pk %}" class="btn btn-warning">Editar</a>
+            <a href="{% url 'venta_delete' venta.pk %}" class="btn btn-danger">Eliminar</a>
+        </div>
+    </div>
+{% endblock %}

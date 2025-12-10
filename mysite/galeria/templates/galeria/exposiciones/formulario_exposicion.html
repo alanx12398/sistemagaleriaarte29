@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if form.instance.pk %}Editar Exposición{% else %}Nueva Exposición{% endif %}</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; color: #333; margin: 20px; }
+        h1 { color: #5a5a72; }
+        form { background-color: #fff; padding: 20px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+        input, textarea, select, button { width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ccc; box-sizing: border-box; }
+        button { background-color: #5a5a72; color: #fff; border: none; cursor: pointer; }
+        .back-link { display: block; margin-top: 15px; text-align: center; color: #5a5a72; }
+    </style>
+</head>
+<body>
+    <h1>{% if form.instance.pk %}Editar Exposición{% else %}Nueva Exposición{% endif %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Guardar</button>
+    </form>
+    <a class="back-link" href="{% url 'exposiciones' %}">Volver a la lista</a>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends 'galeria/base.html' %}
+
+{% block title %}Detalles de la Exposición - Galería de Arte{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header">
+            <h1 class="card-title mb-0">{{ exposicion.nombre_exposicion }}</h1>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Tema</dt>
+                <dd class="col-sm-9">{{ exposicion.tema_exposicion }}</dd>
+
+                <dt class="col-sm-3">Sala</dt>
+                <dd class="col-sm-9">{{ exposicion.sala }}</dd>
+
+                <dt class="col-sm-3">Curador</dt>
+                <dd class="col-sm-9">{{ exposicion.curador }}</dd>
+
+                <dt class="col-sm-3">Fechas</dt>
+                <dd class="col-sm-9">Del {{ exposicion.fecha_inicio|date:"d/m/Y" }} al {{ exposicion.fecha_fin|date:"d/m/Y" }}</dd>
+
+                <dt class="col-sm-3">Costo de Entrada</dt>
+                <dd class="col-sm-9">${{ exposicion.costo_entrada|floatformat:2 }}</dd>
+
+                <dt class="col-sm-3">Obras Expuestas</dt>
+                <dd class="col-sm-9">{{ exposicion.num_obras_expuestas }}</dd>
+
+                <dt class="col-sm-3">Descripción</dt>
+                <dd class="col-sm-9">{{ exposicion.descripcion|linebreaksbr }}</dd>
+            </dl>
+        </div>
+        <div class="card-footer text-right">
+            <a href="{% url 'exposiciones' %}" class="btn btn-secondary">Volver a la lista</a>
+            <a href="{% url 'exposicion_update' exposicion.pk %}" class="btn btn-primary">Editar</a>
+            <a href="{% url 'exposicion_delete' exposicion.pk %}" class="btn btn-danger">Eliminar</a>
+        </div>
+    </div>
+{% endblock %}
