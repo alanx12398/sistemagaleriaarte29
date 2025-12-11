@@ -1,4 +1,11 @@
-# Django
-
-A Django starter template as per the docs: https://docs.djangoproject.com/en/5.0/intro/tutorial01/
-
+<img width="1280" height="1024" alt="image" src="https://github.com/user-attachments/assets/7d3497a8-493d-471e-8399-6592e68dd265" />
+<img width="1264" height="1007" alt="image" src="https://github.com/user-attachments/assets/77676c9d-0c34-4143-b452-c37c1e1b5ec9" />
+<img width="1280" height="1024" alt="image" src="https://github.com/user-attachments/assets/6c71a38f-6afe-4afc-a412-088ba42311fd" />
+<img width="1280" height="1024" alt="image" src="https://github.com/user-attachments/assets/8937e57a-7e17-43a9-b47f-4f3520b6e732" />
+<img width="1278" height="1024" alt="image" src="https://github.com/user-attachments/assets/76e4b5b4-96ef-4b5a-bf55-5c75b7d5ae7f" />
+<img width="1280" height="1024" alt="image" src="https://github.com/user-attachments/assets/4eeecfc4-cc44-44ee-bd7f-eefa88c6e0f8" />
+<img width="1280" height="1024" alt="image" src="https://github.com/user-attachments/assets/f80ddfef-6213-42e5-a3bd-7f6ee93a736c" />
+<img width="1280" height="1024" alt="image" src="https://github.com/user-attachments/assets/eb1b99a3-8834-44de-af96-fa54848a25e5" />
+<img width="1280" height="1024" alt="image" src="https://github.com/user-attachments/assets/f042930f-56ae-44d0-8b62-2b4064669e30" />
+<img width="1280" height="1024" alt="image" src="https://github.com/user-attachments/assets/2c929e5a-b705-44ed-9d9f-da4da873d63a" />
+<img width="1280" height="1024" alt="image" src="https://github.com/user-attachments/assets/85eaff55-e176-4c8e-b674-8e314ad8fefc" />
